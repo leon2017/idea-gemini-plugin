@@ -1,0 +1,46 @@
+<idea-plugin>
+    <id>com.leonwang.gemini-cli-plugin</id>
+    <name>Gemini Cli [Beta]</name>
+    <version>1.0.6</version>
+    <vendor email="lijiawangjun@gmail.com" url="https://github.com/leon2017">Leon Wang</vendor>
+
+    <description><![CDATA[
+    A plugin that opens the IntelliJ IDEA console and integrates with Gemini AI for the current project.
+    Click the plugin action to open the console and start a Gemini session with project context.
+    ]]></description>
+
+    <!-- Please see https://plugins.jetbrains.com/docs/intellij/build-number-ranges.html for description -->
+    <idea-version since-build="221" until-build="251.*"/>
+
+    <!-- Product and plugin compatibility requirements -->
+    <!-- https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.plugins.terminal</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.leonwang.geminiplugin.GeminiSettings"/>
+        <applicationConfigurable 
+            parentId="tools" 
+            instance="com.leonwang.geminiplugin.GeminiConfigurable" 
+            id="com.leonwang.geminiplugin.GeminiConfigurable" 
+            displayName="Gemini Cli [Beta]"/>
+    </extensions>
+
+    <actions>
+        <action id="GeminiConsoleAction"
+                class="com.leonwang.geminiplugin.GeminiConsoleAction"
+                text="Gemini Cli [Beta]"
+                description="Open Terminal and start Gemini CLI"
+                icon="/icons/gemini-icon.svg">
+            <!-- 主工具栏：在 Debug 按钮后面 -->
+            <add-to-group group-id="MainToolBar" anchor="after" relative-to-action="Debug"/>
+            <!-- NavBarToolBar 组（Android Studio 可能用到） -->
+            <add-to-group group-id="NavBarToolBar" anchor="last"/>
+            <!-- 添加到 Run 菜单 -->
+            <add-to-group group-id="RunMenu" anchor="last"/>
+            <!-- 保留在 Tools 菜单中 -->
+            <add-to-group group-id="ToolsMenu" anchor="first"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift G"/>
+        </action>
+    </actions>
+</idea-plugin>
